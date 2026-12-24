@@ -16,8 +16,8 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `2d6e222466` | おはよう | ohayō | example in the note for: buenos días |  |
 | `1835895617` | こんばんは！ | konbanwa! | buenas noches (al llegar) |  |
 | `3c39203c48` | はじめまして。 | hajimemashite. | mucho gusto (lo primero que se dice al conocer a alguien) |  |
-| `f0aac67211` | ケンです。 | Ken desu. | soy {Ken/Emma} |  |
-| `b76f99438b` | です | desu | example in the note for: soy {Ken/Emma} |  |
+| `f0aac67211` | ケンです。 | Ken desu. | soy Ken |  |
+| `b76f99438b` | です | desu | example in the note for: soy Ken |  |
 | `e4996b3caa` | よろしくお願いします。 | yoroshiku onegaishimasu. | encantado de conocerle (trátame bien, por favor) |  |
 | `6e7fee4e53` | お元気ですか？ | ogenki desu ka? | ¿cómo está? (¿está bien?) |  |
 | `288c9e0771` | か | ka | example in the note for: ¿cómo está? (¿está bien?) |  |
@@ -32,7 +32,7 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `30f2248f32` | じゃあ、また！ | jā, mata! | ¡nos vemos! (con confianza) |  |
 | `5c3c786252` | また明日！ | mata ashita! | hasta mañana |  |
 | `36c28bb331` | おやすみなさい。 | oyasuminasai. | buenas noches (al irse a dormir) |  |
-| `71ed929d6c` | おはようございます。はじめまして、ケンです。 | ohayō gozaimasu. hajimemashite, Ken desu. | conversation: Buenos días. Mucho gusto, soy {Ken/Emma}. |  |
+| `71ed929d6c` | おはようございます。はじめまして、ケンです。 | ohayō gozaimasu. hajimemashite, Ken desu. | conversation: Buenos días. Mucho gusto, soy Ken. |  |
 | `d6b06cc46e` | はじめまして、田中です。よろしくお願いします。 | hajimemashite, Tanaka desu. yoroshiku onegaishimasu. | conversation: Mucho gusto, soy Tanaka. Encantado. |  |
 | `d97162cc6b` | はい、また明日！ | hai, mata ashita! | conversation: Sí, ¡hasta mañana! |  |
 
@@ -234,19 +234,19 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `32cac33e27` | 魚 | sakana | pescado |  |
 | `6759709d60` | 肉 | niku | carne |  |
 | `dac5927ab5` | 野菜 | yasai | verduras |  |
-| `779846630e` | 私はベジタリアンです。 | watashi wa bejitarian desu. | soy {vegetariano/vegetariana} |  |
-| `db6e2df4aa` | 私は | watashi wa | example in the note for: soy {vegetariano/vegetariana} |  |
+| `779846630e` | 私はベジタリアンです。 | watashi wa bejitarian desu. | soy vegetariano |  |
+| `db6e2df4aa` | 私は | watashi wa | example in the note for: soy vegetariano |  |
 | `07043d7cd7` | 肉が食べられません。 | niku ga taberaremasen. | no puedo comer carne |  |
 | `c7b2ec4df8` | アレルギーがあります。 | arerugī ga arimasu. | tengo una alergia |  |
 | `a959b45b0c` | 辛いですか？ | karai desu ka? | ¿pica? |  |
 | `a677d5072a` | おすすめは何ですか？ | osusume wa nan desu ka? | ¿qué me recomienda? |  |
 | `fa504f0620` | これにします。 | kore ni shimasu. | voy a pedir esto |  |
-| `a27e54de31` | おなかがいっぱいです。 | onaka ga ippai desu. | estoy {lleno/llena} |  |
+| `a27e54de31` | おなかがいっぱいです。 | onaka ga ippai desu. | estoy lleno |  |
 | `ee5b035eff` | どうぞ、食べてください。 | dōzo, tabete kudasai. | conversation: Adelante, come. |  |
 | `02dbac30ac` | いただきます！ | itadakimasu! | conversation: ¡Buen provecho! |  |
 | `787408bc47` | とてもおいしいです！ | totemo oishii desu! | conversation: ¡Está muy delicioso! |  |
 | `9d5fec8700` | もっと食べますか？ | motto tabemasu ka? | conversation: ¿Quieres más? |  |
-| `5c40dda996` | いいえ、おなかがいっぱいです。ごちそうさまでした。 | iie, onaka ga ippai desu. gochisōsama deshita. | conversation: No, estoy {lleno/llena}. Gracias por la comida. |  |
+| `5c40dda996` | いいえ、おなかがいっぱいです。ごちそうさまでした。 | iie, onaka ga ippai desu. gochisōsama deshita. | conversation: No, estoy lleno. Gracias por la comida. |  |
 
 ## Unidad 9 · De compras
 
@@ -363,8 +363,8 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `3e749776c1` | タオルをもう一枚お願いします。 | taoru o mō ichimai onegaishimasu. | otra toalla, por favor |  |
 | `8e598460f9` | 荷物を預けてもいいですか？ | nimotsu o azukete mo ii desu ka? | ¿puedo dejar mi equipaje? |  |
 | `c744b6bb5d` | 靴を脱いでください。 | kutsu o nuide kudasai. | quítese los zapatos, por favor |  |
-| `96f46973de` | こんにちは。予約しています。ケンです。 | konnichiwa. yoyaku shite imasu. Ken desu. | conversation: Hola. Tengo una reservación. Soy {Ken/Emma}. |  |
-| `addcaeb3b8` | はい、エマ様ですね。こちらが部屋の鍵です。 | hai, Ema-sama desu ne. kochira ga heya no kagi desu. | conversation: Sí, {>señor Ken/señora Emma}. Aquí tiene la llave de su habitación. |  |
+| `96f46973de` | こんにちは。予約しています。ケンです。 | konnichiwa. yoyaku shite imasu. Ken desu. | conversation: Hola. Tengo una reservación. Soy Ken. |  |
+| `addcaeb3b8` | はい、エマ様ですね。こちらが部屋の鍵です。 | hai, Ema-sama desu ne. kochira ga heya no kagi desu. | conversation: Sí, señora Emma. Aquí tiene la llave de su habitación. |  |
 | `eb7bbc4b8c` | 七時から九時までです。 | shichiji kara kuji made desu. | conversation: De siete a nueve. |  |
 | `112da575fb` | こちらです。 | kochira desu. | conversation: Aquí está. |  |
 
@@ -374,26 +374,26 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 |---|---|---|---|---|
 | `8ebfdce379` | お名前は何ですか？ | onamae wa nan desu ka? | ¿cómo se llama? |  |
 | `ac6bc7de71` | お | o | example in the note for: ¿cómo se llama? |  |
-| `d46c904ceb` | 私の名前はケンです。 | watashi no namae wa Ken desu. | mi nombre es {Ken/Emma} |  |
+| `d46c904ceb` | 私の名前はケンです。 | watashi no namae wa Ken desu. | mi nombre es Ken |  |
 | `8bc3f1b1e6` | どこから来ましたか？ | doko kara kimashita ka? | ¿de dónde viene? |  |
-| `cc68cd5529` | メキシコ人です。 | Mekishikojin desu. | soy {mexicano/mexicana} |  |
-| `4912771a42` | 人 | hito | example in the note for: soy {mexicano/mexicana} |  |
-| `9c3d508929` | メキシコ人 | Mekishikojin | example in the note for: soy {mexicano/mexicana} |  |
-| `cd3db7b70d` | スペイン人です。 | Supeinjin desu. | soy {español/española} |  |
-| `dc85cb6810` | 日本人です。 | Nihonjin desu. | soy {japonés/japonesa} |  |
+| `cc68cd5529` | メキシコ人です。 | Mekishikojin desu. | soy mexicano |  |
+| `4912771a42` | 人 | hito | example in the note for: soy mexicano |  |
+| `9c3d508929` | メキシコ人 | Mekishikojin | example in the note for: soy mexicano |  |
+| `cd3db7b70d` | スペイン人です。 | Supeinjin desu. | soy español |  |
+| `dc85cb6810` | 日本人です。 | Nihonjin desu. | soy japonés |  |
 | `8a140e3fa3` | どこに住んでいますか？ | doko ni sunde imasu ka? | ¿dónde vive? |  |
 | `3b8939c85a` | 東京に住んでいます。 | Tōkyō ni sunde imasu. | vivo en Tokio |  |
 | `9976b306bf` | お仕事は何ですか？ | oshigoto wa nan desu ka? | ¿a qué se dedica? |  |
-| `e6e8b39c82` | 教師です。 | kyōshi desu. | soy {maestro/maestra} |  |
-| `00034f2a3b` | 教師 | kyōshi | example in the note for: soy {maestro/maestra} |  |
-| `a6e9f6d970` | 先生 | sensei | example in the note for: soy {maestro/maestra} |  |
+| `e6e8b39c82` | 教師です。 | kyōshi desu. | soy maestro |  |
+| `00034f2a3b` | 教師 | kyōshi | example in the note for: soy maestro |  |
+| `a6e9f6d970` | 先生 | sensei | example in the note for: soy maestro |  |
 | `9afabd29b0` | 学生です。 | gakusei desu. | soy estudiante |  |
 | `78f42bb4d5` | 会社員です。 | kaishain desu. | trabajo en una empresa |  |
 | `bb0ddda627` | 日本語を勉強しています。 | Nihongo o benkyō shite imasu. | estoy aprendiendo japonés |  |
 | `a2e0031e90` | 三十歳です。 | sanjussai desu. | tengo treinta años |  |
 | `64e1a2628c` | メキシコから来ました。あなたは？ | Mekishiko kara kimashita. anata wa? | conversation: Vengo de México. ¿Y usted? |  |
 | `8898088686` | 私は大阪から来ました。お仕事は何ですか？ | watashi wa Ōsaka kara kimashita. oshigoto wa nan desu ka? | conversation: Soy de Osaka. ¿A qué se dedica? |  |
-| `145404dd10` | 教師です。今、日本語を勉強しています。 | kyōshi desu. ima, Nihongo o benkyō shite imasu. | conversation: Soy {maestro/maestra}. Ahora estoy aprendiendo japonés. |  |
+| `145404dd10` | 教師です。今、日本語を勉強しています。 | kyōshi desu. ima, Nihongo o benkyō shite imasu. | conversation: Soy maestro. Ahora estoy aprendiendo japonés. |  |
 | `c64cd3d2ed` | すごいですね！ | sugoi desu ne! | conversation: ¡Qué bien! |  |
 
 ## Unidad 15 · La familia
@@ -409,8 +409,8 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `b1a3afebdb` | 姉 | ane | mi hermana mayor |  |
 | `276330ed97` | 弟 | otōto | mi hermano menor |  |
 | `28f8949739` | 妹 | imōto | mi hermana menor |  |
-| `c62fcb896d` | 結婚していますか？ | kekkon shite imasu ka? | ¿está {>casado/casada}? |  |
-| `0d8dda9ad9` | 結婚しています。 | kekkon shite imasu. | estoy {casado/casada} |  |
+| `c62fcb896d` | 結婚していますか？ | kekkon shite imasu ka? | ¿está casado? |  |
+| `0d8dda9ad9` | 結婚しています。 | kekkon shite imasu. | estoy casado |  |
 | `dbe818cda0` | お子さんはいますか？ | okosan wa imasu ka? | ¿tiene hijos? |  |
 | `fd3e7f7b6c` | 子供が二人います。 | kodomo ga futari imasu. | tengo dos hijos |  |
 | `79b38a8ca7` | 夫 | otto | mi esposo |  |
@@ -444,7 +444,7 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `b2fed599ae` | ましょう | mashō | example in the note for: vamos juntos |  |
 | `47887e0332` | 行きましょう | ikimashō | example in the note for: vamos juntos |  |
 | `b14b71883d` | 週末は暇ですか？ | shūmatsu wa hima desu ka? | ¿tiene libre el fin de semana? |  |
-| `a1cbd8c313` | 忙しいです。 | isogashii desu. | estoy {ocupado/ocupada} |  |
+| `a1cbd8c313` | 忙しいです。 | isogashii desu. | estoy ocupado |  |
 | `d3c06223f5` | 飲みに行きませんか？ | nomi ni ikimasen ka? | ¿vamos a tomar algo? |  |
 | `e592490359` | ませんか | masen ka | example in the note for: ¿vamos a tomar algo? |  |
 | `16720f65b3` | いいですね！ | ii desu ne! | ¡qué buena idea! |  |
@@ -542,19 +542,19 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `3c01c77f19` | い | i | example in the note for: fue divertido |  |
 | `4bfcc646bf` | 楽しい | tanoshii | example in the note for: fue divertido |  |
 | `fb82c5fd6b` | 楽しかった | tanoshikatta | example in the note for: fue divertido |  |
-| `6e25ea3bd2` | 疲れました。 | tsukaremashita. | estoy {cansado/cansada} |  |
+| `6e25ea3bd2` | 疲れました。 | tsukaremashita. | estoy cansado |  |
 | `ff2543b5a2` | おなかがすきました。 | onaka ga sukimashita. | tengo hambre |  |
 | `4c3d4fa130` | のどがかわきました。 | nodo ga kawakimashita. | tengo sed |  |
 | `48404436f6` | 眠いです。 | nemui desu. | tengo sueño |  |
 | `0e03a2208d` | 悲しいです。 | kanashii desu. | estoy triste |  |
-| `250d8bb157` | 心配です。 | shinpai desu. | estoy {preocupado/preocupada} |  |
+| `250d8bb157` | 心配です。 | shinpai desu. | estoy preocupado |  |
 | `e3df30d04e` | 心配しないでください。 | shinpai shinaide kudasai. | no se preocupe |  |
 | `00b2eae813` | びっくりしました。 | bikkuri shimashita. | me sorprendió |  |
 | `cdbcbfe58a` | よかったです。 | yokatta desu. | qué bueno, me alegro |  |
 | `5eeeb445bc` | 残念ですね。 | zannen desu ne. | qué lástima |  |
-| `8d2ac746e2` | 退屈です。 | taikutsu desu. | estoy {aburrido/aburrida} |  |
+| `8d2ac746e2` | 退屈です。 | taikutsu desu. | estoy aburrido |  |
 | `3a3d877138` | 大丈夫ですか？ | daijōbu desu ka? | conversation: ¿Estás bien? |  |
-| `b41a44e7e6` | ちょっと疲れました。 | chotto tsukaremashita. | conversation: Estoy un poco {cansado/cansada}. |  |
+| `b41a44e7e6` | ちょっと疲れました。 | chotto tsukaremashita. | conversation: Estoy un poco cansado. |  |
 | `b65de9eb7a` | おなかがすきましたか？ | onaka ga sukimashita ka? | conversation: ¿Tienes hambre? |  |
 | `0fa6385d5e` | はい、すきました！ | hai, sukimashita! | conversation: Sí, ¡tengo hambre! |  |
 | `4d365965b6` | じゃあ、ラーメンを食べに行きましょう。 | jā, rāmen o tabe ni ikimashō. | conversation: Entonces, vamos a comer ramen. |  |
@@ -597,7 +597,7 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `f464b2d3bd` | よく聞こえません。 | yoku kikoemasen. | no se oye bien |  |
 | `f1d8012fec` | 携帯の電池が切れました。 | keitai no denchi ga kiremashita. | se me acabó la batería del celular |  |
 | `b4903eb6dc` | 充電してもいいですか？ | jūden shite mo ii desu ka? | ¿puedo cargar el celular? |  |
-| `1ec36a296d` | もしもし、ケンです。田中さんはいらっしゃいますか？ | moshimoshi, Ken desu. Tanaka-san wa irasshaimasu ka? | conversation: Hola, habla {Ken/Emma}. ¿Está el señor Tanaka? |  |
+| `1ec36a296d` | もしもし、ケンです。田中さんはいらっしゃいますか？ | moshimoshi, Ken desu. Tanaka-san wa irasshaimasu ka? | conversation: Hola, habla Ken. ¿Está el señor Tanaka? |  |
 | `edeef2e022` | すみません、今いません。 | sumimasen, ima imasen. | conversation: Lo siento, ahora no está. |  |
 | `207b18ce97` | 分かりました。また後でかけます。 | wakarimashita. mata ato de kakemasu. | conversation: Entiendo. Vuelvo a llamar más tarde. |  |
 | `e04e482066` | はい、失礼します。 | hai, shitsurei shimasu. | conversation: Sí, hasta luego. |  |
@@ -638,7 +638,7 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `8df2765def` | 教会 | kyōkai | una iglesia |  |
 | `7a4df62254` | 聖書 | seisho | la Biblia |  |
 | `dc4378128a` | 祈ります。 | inorimasu. | oro, rezo |  |
-| `f38bc7106e` | 私はクリスチャンです。 | watashi wa kurisuchan desu. | soy {cristiano/cristiana} |  |
+| `f38bc7106e` | 私はクリスチャンです。 | watashi wa kurisuchan desu. | soy cristiano |  |
 | `27c66fbf2b` | 神様はあなたを愛しています。 | kamisama wa anata o aishite imasu. | Dios le ama |  |
 | `687ade6303` | 平和 | heiwa | paz |  |
 | `c35f1ff82e` | 神様の祝福がありますように。 | kamisama no shukufuku ga arimasu yō ni. | que Dios le bendiga |  |
@@ -646,8 +646,8 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `a7e2cce606` | 神様に感謝します。 | kamisama ni kansha shimasu. | le doy gracias a Dios |  |
 | `172dc0e10d` | アーメン | āmen | amén |  |
 | `931bb9f958` | 日曜日に教会に行きます。 | nichiyōbi ni kyōkai ni ikimasu. | voy a la iglesia los domingos |  |
-| `2ba5f0f5dd` | はじめまして。クリスチャンですか？ | hajimemashite. kurisuchan desu ka? | conversation: Mucho gusto. ¿Es {>cristiano/cristiana}? |  |
-| `316056cd4d` | はい、クリスチャンです。毎週教会に行きます。 | hai, kurisuchan desu. maishū kyōkai ni ikimasu. | conversation: Sí, soy {cristiano/cristiana}. Voy a la iglesia cada semana. |  |
+| `2ba5f0f5dd` | はじめまして。クリスチャンですか？ | hajimemashite. kurisuchan desu ka? | conversation: Mucho gusto. ¿Es cristiana? |  |
+| `316056cd4d` | はい、クリスチャンです。毎週教会に行きます。 | hai, kurisuchan desu. maishū kyōkai ni ikimasu. | conversation: Sí, soy cristiano. Voy a la iglesia cada semana. |  |
 | `d52fc0c023` | 私もです。どこから来ましたか？ | watashi mo desu. doko kara kimashita ka? | conversation: Yo también. ¿De dónde viene? |  |
 | `72395f5a6a` | ようこそ。神様の祝福がありますように。 | yōkoso. kamisama no shukufuku ga arimasu yō ni. | conversation: Bienvenido. Que Dios le bendiga. |  |
 | `8e499346f2` | アーメン。ありがとうございます。 | āmen. arigatō gozaimasu. | conversation: Amén. Gracias. |  |
@@ -739,7 +739,7 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `5a744df027` | 簡単です。 | kantan desu. | es fácil |  |
 | `d15caf5d5f` | 難しいです。 | muzukashii desu. | es difícil |  |
 | `ecf4f668bd` | 大切です。 | taisetsu desu. | es importante |  |
-| `51c54c4309` | よく分かりません。 | yoku wakarimasen. | no sé bien, no estoy {seguro/segura} |  |
+| `51c54c4309` | よく分かりません。 | yoku wakarimasen. | no sé bien, no estoy seguro |  |
 | `3381496992` | まあまあです。 | māmā desu. | más o menos |  |
 | `5533efef35` | 一番いいです。 | ichiban ii desu. | es lo mejor |  |
 | `8a08d93d8c` | どちらでもいいです。 | dochira demo ii desu. | cualquiera de los dos está bien |  |
@@ -761,7 +761,7 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `42c9687840` | 同僚 | dōryō | un compañero de trabajo |  |
 | `f1d9023744` | 会社に行きます。 | kaisha ni ikimasu. | voy al trabajo |  |
 | `922fdcba6e` | 残業しました。 | zangyō shimashita. | trabajé horas extra |  |
-| `90f4ac5946` | 今日は忙しいです。 | kyō wa isogashii desu. | hoy estoy {ocupado/ocupada} |  |
+| `90f4ac5946` | 今日は忙しいです。 | kyō wa isogashii desu. | hoy estoy ocupado |  |
 | `9d42afd127` | メールを送ります。 | mēru o okurimasu. | le mando un correo |  |
 | `db6bd47aba` | 名刺です。どうぞ。 | meishi desu. dōzo. | aquí tiene mi tarjeta |  |
 | `1232a5572c` | お疲れ様です。 | otsukaresama desu. | gracias por su trabajo (a los compañeros) |  |
@@ -906,7 +906,7 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `43fd70d51b` | それから | sorekara | y luego |  |
 | `c1a550b913` | でも | demo | pero |  |
 | `c57ba9103d` | だから | dakara | así que, por eso |  |
-| `118f167abd` | 疲れたからです。 | tsukareta kara desu. | porque estoy {cansado/cansada} |  |
+| `118f167abd` | 疲れたからです。 | tsukareta kara desu. | porque estoy cansado |  |
 | `a4af2e5efc` | 雨が降ったら | ame ga futtara | si llueve |  |
 | `43cc000488` | 雨が降ったら、家にいます。 | ame ga futtara, ie ni imasu. | si llueve, me quedo en casa |  |
 | `e12ee0967a` | 私もです。 | watashi mo desu. | yo también |  |
@@ -914,11 +914,11 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `56bed53744` | 私も | watashi mo | example in the note for: yo también |  |
 | `09e1bd4cf3` | お茶かコーヒー | ocha ka kōhī | té o café |  |
 | `c5316b72c5` | 高いですが、おいしいです。 | takai desu ga, oishii desu. | es caro, pero delicioso |  |
-| `136dacea92` | 忙しいので、行けません。 | isogashii node, ikemasen. | estoy {ocupado/ocupada}, así que no puedo ir |  |
-| `d2107d3026` | ので | node | example in the note for: estoy {ocupado/ocupada}, así que no puedo ir |  |
-| `7972edd93e` | 子供のとき | kodomo no toki | cuando era {niño/niña} |  |
+| `136dacea92` | 忙しいので、行けません。 | isogashii node, ikemasen. | estoy ocupado, así que no puedo ir |  |
+| `d2107d3026` | ので | node | example in the note for: estoy ocupado, así que no puedo ir |  |
+| `7972edd93e` | 子供のとき | kodomo no toki | cuando era niño |  |
 | `f09cb206d6` | 今日、出かけますか？ | kyō, dekakemasu ka? | conversation: ¿Vas a salir hoy? |  |
-| `4478f7eb65` | ちょっと疲れたので、家にいます。 | chotto tsukareta node, ie ni imasu. | conversation: Estoy un poco {cansado/cansada}, así que me quedo en casa. |  |
+| `4478f7eb65` | ちょっと疲れたので、家にいます。 | chotto tsukareta node, ie ni imasu. | conversation: Estoy un poco cansado, así que me quedo en casa. |  |
 | `4419395250` | そうですか。でも、天気がいいですよ。 | sō desu ka. demo, tenki ga ii desu yo. | conversation: Ya veo. Pero hace buen tiempo. |  |
 | `05a6e6db59` | じゃあ、少しだけ散歩しましょう。 | jā, sukoshi dake sanpo shimashō. | conversation: Entonces, vamos a dar un pequeño paseo. |  |
 | `bbd580dcf0` | いいですね！それから、お茶を飲みましょう。 | ii desu ne! sorekara, ocha o nomimashō. | conversation: ¡Qué bien! Y después tomemos un té. |  |
