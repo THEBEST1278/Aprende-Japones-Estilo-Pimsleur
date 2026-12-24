@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aprende japonés de oído</title>
+  <meta name="description" content="Curso de japonés gratis, de oído: escucha, recuerda en voz alta, entrena el oído para el tono y los sonidos largos, aprende hiragana y katakana, y repasa con repetición espaciada.">
+  <link rel="stylesheet" href="app/style.css?v=1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5a3a">
+  <link rel="icon" type="image/png" href="app/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="app/icons/apple-touch-icon.png">
+</head>
+<body>
+  <main>
+    <!-- Primera vez -->
+    <section id="setup" class="view" hidden>
+      <header class="brand">
+        <h1>Aprende japonés de oído</h1>
+        <p class="brand-he" lang="ja">耳で覚える日本語</p>
+        <p class="muted">Escucha. Recuerda en voz alta. Oye cada pulso. No hace falta leer.</p>
+      </header>
+      <div class="card">
+        <div id="existing" hidden>
+          <h2>¿Quién está aprendiendo?</h2>
+          <div id="profileList" class="stack-buttons"></div>
+          <p class="divider-label">o agrega un estudiante nuevo</p>
+        </div>
+        <label class="field">Tu nombre
+          <input id="nameInput" type="text" autocomplete="given-name" maxlength="30">
+        </label>
+        <p>Las palabras japonesas no cambian para hombres y mujeres: <span lang="ja">疲れました</span>, estoy cansado o cansada, es igual para todos. Escoge la voz con la que quieres responder: la de Kenji o la de Yuki. Vas a oír las dos de todas formas.</p>
+        <fieldset class="field partner" hidden>
+          <legend>¿Con quién vas a hablar más?</legend>
+          <label class="check"><input type="radio" name="partner" value="male" checked> Con un hombre</label>
+          <label class="check"><input type="radio" name="partner" value="female"> Con una mujer</label>
+        </fieldset>
+        <p>¿Qué voz dice tus respuestas?</p>
+        <div class="row">
+          <button class="big" data-gender="male">Kenji (voz de hombre)</button>
+          <button class="big" data-gender="female">Yuki (voz de mujer)</button>
+        </div>
+        <p class="muted small">No necesitas contraseña. Tu nombre es solo para saludarte; tu progreso se guarda solo.</p>
+        <details id="haveLink" class="small">
+          <summary>¿Ya estás aprendiendo en otro dispositivo?</summary>
+          <p>Escribe el nombre que va al final de tu enlace personal (está en Más › Sin conexión y sincronizar › Tu enlace, por ejemplo <i>dana-k3f9</i>), o pega el enlace completo. Tu progreso viene con él.</p>
+          <div class="row">
+            <input id="linkName" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="nombre-de-tu-enlace" aria-label="El nombre de tu enlace personal">
+            <button id="openLink">Abrir</button>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Palabras: tarjetas de audio con repaso espaciado -->
+    <section id="words" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Palabras">
+        <button role="tab" data-pane="learn">Aprender</button>
+        <button role="tab" data-pane="roots">Familias</button>
+        <button role="tab" data-pane="progress">Progreso</button>
+      </nav>
+      <div class="pane" data-pane="roots" role="tabpanel" hidden>
+        <p class="eyebrow">Palabras · cómo los kanji arman palabras</p>
+        <h1 class="next-title">Familias de palabras</h1>
+        <p class="small">El japonés escribe casi todas las palabras con kanji, caracteres que vienen del chino, y cada uno quiere decir algo. <span lang="ja">電</span> es eléctrico: <span lang="ja">電話</span>, plática eléctrica, es un teléfono; <span lang="ja">電車</span>, un vehículo eléctrico, un tren. <span lang="ja">人</span> es una persona: después de un país es alguien de ahí, <span lang="ja">日本人</span>, una persona japonesa. Aprende el kanji y adivinas la palabra. Toca una palabra para oírla.</p>
+        <div id="rootList" class="root-list"></div>
+      </div>
+      <div class="pane" data-pane="learn" role="tabpanel">
+        <p class="eyebrow"><button id="whoName" class="link who" title="Cambiar de estudiante" aria-label="Cambiar de estudiante"></button> · racha de <span id="statStreak">0</span> días</p>
+        <h1 class="next-title" id="nextUp"></h1>
+        <div class="stats">
+          <div><b id="statDue">0</b><span>repasos</span></div>
+          <div><b id="statNew">0</b><span>nuevas</span></div>
+          <div><b id="statLearned">0</b><span>aprendidas</span></div>
+        </div>
+        <button id="start" class="primary start">▶&nbsp; Empezar</button>
+        <div class="row split">
+          <button id="startReview">Solo repaso</button>
+          <button id="startNew">Solo palabras nuevas</button>
+        </div>
+        <p id="estimate" class="muted small center"></p>
+        <div id="today" class="card today">
+          <div class="today-head">
+            <h2 class="card-title">Hoy</h2>
+            <button id="openGuide" class="link" type="button">Cómo usar esta app</button>
+          </div>
+          <ol id="todaySteps" class="today-steps"></ol>
+        </div>
+        <!-- The course as an Anki deck: shown until hidden on this device. -->
+        <div id="ankiNudge" class="card anki-nudge">
+          <p class="small"><b>Repaso extra con Anki.</b> Todo este curso también es un mazo de <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Anki</a>, con el mismo audio: más práctica en tu teléfono o computadora, junto con las lecciones de aquí. <a href="https://github.com/THEBEST1278/aprende-japones-estilo-pimsleur/releases/download/anki/Aprende-japones-de-oido.apkg">Descargar el mazo</a> <span class="muted">(27 MB)</span></p>
+          <button id="ankiNudgeHide" class="link" type="button" aria-label="Ocultar">✕</button>
+        </div>
+        <script>
+          (() => {
+            const k = 'ankiNudge:aprende-japones-estilo-pimsleur', el = document.getElementById('ankiNudge');
+            try { if (localStorage.getItem(k)) el.hidden = true; } catch {}
+            document.getElementById('ankiNudgeHide').onclick = () => { el.hidden = true; try { localStorage.setItem(k, '1'); } catch {} };
+          })();
+        </script>
+        <button id="statusChip" class="chip" type="button"></button>
+        <p id="voiceInfo" class="muted small"></p>
+        <p id="offlineNudge" class="muted small center" hidden><span id="offlineNudgeText"></span> <button id="offlineNudgeBtn" class="link">Descargar para usar sin conexión</button></p>
+
+        <h2 class="card-title section-title">Todas las palabras</h2>
+        <div id="wordsHome">
+          <div id="vocabPanel">
+            <input id="vocabSearch" type="search" placeholder="Buscar palabras" aria-label="Buscar palabras">
+            <div class="row tight">
+              <label class="check"><input id="vocabLearned" type="checkbox"> Solo aprendidas</label>
+              <label class="check"><input id="vocabRom" type="checkbox"> Romaji</label>
+            </div>
+            <div id="vocabList"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pane" data-pane="progress" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">Práctica</h2>
+          <div id="activity" class="activity"></div>
+          <p id="totals" class="muted small"></p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Unidades</h2>
+          <p class="legend small"><i class="mastered"></i> dominadas <i class="known"></i> sabidas <i class="learning"></i> aprendiendo · ✓ conversación hecha</p>
+          <div id="units"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conversar: lecciones al estilo Pimsleur -->
+    <section id="talk" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Lecciones por nivel">
+        <button role="tab" data-pane="A1">A1 · Principiante</button>
+        <button role="tab" data-pane="A2">A2 · Elemental</button>
+      </nav>
+      <p class="eyebrow">Conversar · <span id="statTalk">0</span> lecciones hechas</p>
+      <h1 class="next-title" id="talkNext"></h1>
+      <p id="talkScene" class="muted"></p>
+      <button id="startTalk" class="primary start">▶&nbsp; Empezar la lección</button>
+      <p id="talkEstimate" class="muted small center"></p>
+
+      <div class="pane" data-pane="A1" role="tabpanel"><div id="lessonListA1"></div></div>
+      <div class="pane" data-pane="A2" role="tabpanel" hidden><div id="lessonListA2"></div></div>
+    </section>
+
+    <!-- Canción -->
+    <section id="song" class="view" hidden>
+      <h1>Canciones</h1>
+      <p class="muted small">Aprende una canción frase por frase: sus palabras clave, cada frase armada desde el final, luego "¿qué sigue?", y luego toda la canción hablada. Después, cántala. Son dos cantos escritos para este curso, <i>Sakura, sakura</i>, la canción antigua que todos conocen en Japón, y un Salmo: todas libres para cantar.</p>
+      <label class="check"><input id="songRom" type="checkbox" checked> Mostrar romaji y significado</label>
+      <p id="songIntro" class="muted small" hidden>Todavía no hay canciones.</p>
+      <div id="songList"></div>
+    </section>
+
+    <!-- Kana: hiragana y katakana, con tarjetas y repaso espaciado -->
+    <section id="letters" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Kana">
+        <button role="tab" data-pane="learn">Aprender</button>
+        <button role="tab" data-pane="sounds">Sonidos</button>
+        <button role="tab" data-pane="tones">Tono</button>
+        <button role="tab" data-pane="read">Leer</button>
+        <button role="tab" data-pane="progress">Progreso</button>
+      </nav>
+      <div class="pane" data-pane="learn" role="tabpanel">
+        <p class="eyebrow">Kana · los dos alfabetos de sonidos</p>
+        <h1 class="next-title" id="lettersNext"></h1>
+        <div class="stats">
+          <div><b id="statLettersDue">0</b><span>repasos</span></div>
+          <div><b id="statLettersNew">0</b><span>nuevos</span></div>
+          <div><b id="statLettersLearned">0</b><span>aprendidos</span></div>
+        </div>
+        <button id="startLetters" class="primary start">▶&nbsp; Empezar</button>
+        <div class="row split">
+          <button id="startLettersReview">Solo repaso</button>
+          <button id="startLettersNew">Solo kana nuevos</button>
+        </div>
+        <p id="lettersEstimate" class="muted small center"></p>
+        <p class="muted small">El japonés se escribe con tres escrituras mezcladas: <b>hiragana</b> (<span lang="ja">ひらがな</span>) para las terminaciones y palabritas, <b>katakana</b> (<span lang="ja">カタカナ</span>) para las palabras de otros idiomas, y <b>kanji</b> para casi todo lo demás. Cada kana son 46 signos, un pulso cada uno, y escriben cada palabra tal como se dice. Buena noticia: las cinco vocales son las del español. Esta pestaña los enseña en orden: las vocales, luego cada fila (ka ki ku ke ko…), los sonoros (ga, za, da, ba, pa), los combinados (kya, sho…), la <span lang="ja">っ</span> pequeña que hace un silencio, la raya <span lang="ja">ー</span> de las vocales largas, y luego el katakana. Cada uno se ve en grande mientras lo oyes en una palabra clave. Dos tarjetas por kana: <i>¿Cómo se dice?</i> para leer, <i>¿Qué kana hace este sonido?</i> para escribir. Activa <b>Auto</b> para escuchar sin usar las manos. <b>Tono</b> enseña cómo sube y baja la voz en una palabra, y <b>Leer</b> te da frases que ya sabes de oído, escritas en japonés, para leerlas en voz alta.</p>
+
+        <h2 class="card-title section-title">Todos los kana</h2>
+        <div id="lettersHome">
+          <div id="letterPanel">
+            <div id="letterList"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Sonidos: tarjetas rápidas para el sonido de cada kana -->
+      <div class="pane" data-pane="sounds" role="tabpanel" hidden>
+        <p class="eyebrow">Kana · el sonido de cada uno</p>
+        <h1 class="next-title">Los sonidos de los kana</h1>
+        <button id="startSounds" class="primary start">▶&nbsp; Empezar</button>
+        <p id="soundStats" class="muted small center"></p>
+        <p class="muted small">Sale un kana. Di cómo suena, y toca la tarjeta para voltearla: ves el sonido, lo oyes en una palabra clave y en otra, y te calificas <b>Otra vez</b> o <b>Lo tengo</b>. Cada ronda trae unos pocos nuevos y más de los que fallaste. El kana resalta en cada palabra (la <span lang="ja">さ</span> de <span lang="ja">かさ</span>) y se ilumina cuando se dice: tócalo para oírlo otra vez. Abajo están todos: toca una fila para oírla, o <b>Practicar</b> para repasar un grupo.</p>
+        <h2 class="card-title section-title">Todos los sonidos</h2>
+        <div id="soundList"></div>
+      </div>
+      <!-- Tono: los patrones, la tabla, las palabras que solo cambian en el tono y los sonidos que cambian -->
+      <div class="pane" data-pane="tones" role="tabpanel" hidden>
+        <p class="eyebrow">Kana · la música del japonés</p>
+        <h1 class="next-title">Tono y pulsos</h1>
+        <p class="small">El japonés se dice en <b>pulsos</b> iguales (moras), uno por kana: <span lang="ja">さくら</span>, <i>sa-ku-ra</i>, son tres, y <span lang="ja">がっこう</span>, <i>gakkō</i>, una escuela, son cuatro: <i>ga-k-ko-o</i>. Cada pulso es <b>alto</b> o <b>bajo</b>. No hay una sílaba fuerte, como en español: la voz solo sube o baja un escalón. El primer pulso y el segundo siempre son distintos, y cuando la voz baja dentro de una palabra ya no vuelve a subir. Así que de cada palabra solo hay que aprender una cosa: dónde baja, si es que baja. Aquí los pulsos altos se dibujan arriba, los bajos abajo, y cada patrón tiene su color:</p>
+        <ol class="small tone-key">
+          <li class="tc-1"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 3 L8 3 L13 13 L22 13"/></svg><b>Alto y luego baja.</b> <span class="muted">El primer pulso alto, los demás bajos: <span lang="ja">雨</span> <i>A-me</i>, lluvia.</span></li>
+          <li class="tc-4"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 13 L7 3 L13 3 L17 13 L22 13"/></svg><b>Sube y luego baja.</b> <span class="muted">Bajo, sube, y baja otra vez dentro de la palabra: <span lang="ja">あなた</span> <i>a-NA-ta</i>, tú.</span></li>
+          <li class="tc-2"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 13 L7 3 L16 3 L22 13"/></svg><b>Sube y baja después.</b> <span class="muted">Bajo y luego alto hasta el final, y la partícula que sigue baja: <span lang="ja">花が</span> <i>ha-NA-ga</i>, una flor.</span></li>
+          <li class="tc-3"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 13 L7 3 L22 3"/></svg><b>Sube y se queda arriba.</b> <span class="muted">Bajo y luego alto, y la partícula también se queda alta: <span lang="ja">鼻が</span> <i>ha-NA-GA</i>, una nariz.</span></li>
+        </ol>
+        <p class="small">Sola, una palabra del tercer tipo suena igual que una del cuarto: la diferencia solo se oye en la partícula que sigue. El tono casi nunca impide que te entiendan, pero hacerlo bien es lo que te hace sonar japonés. Copia las voces, pulso por pulso, y haz todos los pulsos iguales de largos: una vocal larga (<i>ō</i>) o una <span lang="ja">っ</span> pequeña es un pulso entero.</p>
+        <button id="startReadTone" class="primary start" hidden>▶&nbsp; Practicar</button>
+        <p id="readToneStats" class="muted small center" hidden></p>
+        <h2 class="card-title section-title">La tabla del tono</h2>
+        <p class="muted small">Palabras de dos, tres y cuatro pulsos en cada patrón, todas con la partícula <span lang="ja">が</span> después. Toca una palabra para oírla y ver sus pulsos.</p>
+        <div id="toneChart" class="tone-chart"></div>
+        <div id="toneDetail" class="card tone-detail" hidden></div>
+        <h2 class="card-title section-title">Solo cambia el tono</h2>
+        <div id="toneSets"></div>
+        <h2 class="card-title section-title">Sonidos que cambian</h2>
+        <p class="muted small">El japonés no siempre se dice como se escribe: las partículas, las vocales susurradas, las vocales largas, la <span lang="ja">っ</span> pequeña y la <span lang="ja">ん</span>. Las grabaciones las dicen como son de verdad: escúchalas.</p>
+        <div id="toneChanges"></div>
+      </div>
+      <!-- Leer: frases que ya sabe de oído, escritas en japonés -->
+      <div class="pane" data-pane="read" role="tabpanel" hidden>
+        <p class="eyebrow">Kana · leer lo que ya sabes decir</p>
+        <h1 class="next-title" id="readNext"></h1>
+        <div class="stats">
+          <div><b id="statReadDue">0</b><span>repasos</span></div>
+          <div><b id="statReadNew">0</b><span>para leer</span></div>
+          <div><b id="statReadDone">0</b><span>leyendo</span></div>
+        </div>
+        <button id="startRead" class="primary start">▶&nbsp; Empezar</button>
+        <p id="readEstimate" class="muted small center"></p>
+        <p class="muted small">Ves una frase que ya aprendiste de oído, escrita solo en japonés, sin romaji. Los kanji llevan su lectura arriba en kana pequeños. Léela en voz alta, y luego elige qué significa: la app revisa tu respuesta, pone la frase y la ilumina palabra por palabra. Primero las frases más cortas. Lo que lees bien vuelve en unos días, luego en semanas; lo que fallas vuelve mañana.</p>
+      </div>
+      <div class="pane" data-pane="progress" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">Kana</h2>
+          <p id="letterTotals" class="muted small"></p>
+          <p class="legend small"><i class="mastered"></i> dominados <i class="known"></i> sabidos <i class="learning"></i> aprendiendo</p>
+          <div id="letterUnits"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Escuchar: entrenar el oído, la app revisa -->
+    <section id="ear" class="view" hidden>
+      <p class="eyebrow">Escuchar · la app revisa cada respuesta</p>
+      <h1>Entrena el oído</h1>
+      <!-- El japonés no cambia si se le habla a él o a ella: queda para el motor, nunca se muestra -->
+      <div class="card" hidden>
+        <div id="earGenderStats" class="drill-stats"></div>
+        <button id="startEarGender" class="primary wide-btn"></button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Oye el tono</h2>
+        <p class="small">Suena una palabra, en una de las dos voces. ¿Qué hace la voz: alto y luego baja (<span lang="ja">雨</span> <i>A-me</i>, lluvia), sube y luego baja, o sube y se queda arriba (<span lang="ja">飴</span> <i>a-ME</i>, un dulce)? Luego ves sus pulsos dibujados, altos y bajos, y la oyes otra vez.</p>
+        <div id="earToneStats" class="drill-stats"></div>
+        <button id="startEarTone" class="primary wide-btn">▶&nbsp; Empezar · 20 preguntas</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Sonidos difíciles</h2>
+        <p class="small">Pares de palabras que cambian por un solo pulso, que al oído hispano se le escapa: una vocal larga o corta (<span lang="ja">おばさん</span> <i>obasan</i>, una tía; <span lang="ja">おばあさん</span> <i>obāsan</i>, una abuela), con <span lang="ja">っ</span> pequeña o sin ella (<span lang="ja">来て</span> <i>kite</i>, ven; <span lang="ja">切って</span> <i>kitte</i>, corta), con <span lang="ja">ん</span> o sin ella, <i>kyo</i> o <i>kiyo</i>, y <i>tsu</i> o <i>su</i>. ¿Cuál oíste?</p>
+        <div id="earSoundStats" class="drill-stats"></div>
+        <button id="startEarSound" class="primary wide-btn">▶&nbsp; Empezar · 20 preguntas</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Frases nuevas</h2>
+        <p class="small">Frases que nunca has oído, hechas con palabras que ya sabes. Escucha y elige qué significan. No están en las lecciones, así que tienes que entenderlas, no recordarlas.</p>
+        <p id="sentenceStats" class="muted small"></p>
+        <button id="startSentences" class="primary wide-btn">▶&nbsp; Empezar · 10 frases</button>
+      </div>
+    </section>
+
+    <!-- Más: ajustes, sin conexión y sincronizar, ayuda -->
+    <section id="more" class="view" hidden>
+      <nav class="seg" role="tablist" aria-label="Más">
+        <button role="tab" data-pane="settings">Ajustes</button>
+        <button role="tab" data-pane="sync">Sin conexión y sincronizar</button>
+        <button role="tab" data-pane="help">Ayuda</button>
+      </nav>
+      <div class="pane" data-pane="settings" role="tabpanel">
+        <div class="card">
+          <h2 class="card-title">Ajustes</h2>
+          <label class="field">Mis respuestas con la voz de
+            <select id="setGender"><option value="male">Kenji</option><option value="female">Yuki</option></select>
+          </label>
+          <label class="field" hidden>Le hablo a
+            <select id="setPartner"><option value="male">Un hombre</option><option value="female">Una mujer</option></select>
+          </label>
+          <label class="field">Voz en japonés para las palabras
+            <select id="setVoice">
+              <option value="male">Solo Kenji</option>
+              <option value="female">Solo Yuki</option>
+              <option value="both">Las dos: cada frase en las dos voces</option>
+            </select>
+          </label>
+          <label class="check"><input id="setNative" type="checkbox"> Poner las grabaciones de un hablante nativo cuando las haya <span id="nativeCount" class="muted small"></span></label>
+          <label class="field">Velocidad del japonés <output id="rateVal"></output>
+            <input id="setRate" type="range" min="0.5" max="1.2" step="0.05">
+          </label>
+          <label class="field">Pausa para pensar <output id="pauseVal"></output>
+            <input id="setPause" type="range" min="2" max="10" step="1">
+          </label>
+          <label class="check"><input id="setMic" type="checkbox"> Revisar mi respuesta con el micrófono <span id="micNote" class="muted small"></span></label>
+          <label class="check"><input id="setHands" type="checkbox"> Modo auto para palabras: marcar todo bien y seguir</label>
+          <label class="check"><input id="setFollow" type="checkbox"> Seguir el texto: mostrar el japonés y el romaji mientras se dicen, palabra por palabra</label>
+          <label class="check"><input id="setPeek" type="checkbox"> Mostrar el romaji durante las sesiones</label>
+          <div class="row">
+            <button id="testVoice">Probar la voz</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Estudiante</h2>
+          <div class="row">
+            <button id="importBtn">Restaurar desde un archivo</button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden>
+          </div>
+          <div class="row">
+            <button id="switchUser" class="ghost">Cambiar de estudiante</button>
+            <button id="reset" class="ghost danger">Borrar el progreso</button>
+          </div>
+        </div>
+      </div>
+      <div class="pane" data-pane="sync" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">Este dispositivo</h2>
+          <div class="row">
+            <button id="installBtn" class="primary" hidden>Instalar la app</button>
+            <button id="offlineBtn" hidden>Descargar para usar sin conexión</button>
+          </div>
+          <p id="offlineStatus" class="muted small"></p>
+          <p id="installHint" class="muted small" hidden>Para instalarla, abre el menú del navegador (⋮) y elige <b>Instalar app</b> o <b>Agregar a la pantalla de inicio</b>.</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Tu enlace</h2>
+          <p class="small">Abre tu enlace personal en cualquier dispositivo para ser tú ahí. Tu progreso se sincroniza en vivo entre todos, sin configurar nada.</p>
+          <p class="my-link"><a id="myLink" target="_blank" rel="noopener"></a></p>
+          <div class="row">
+            <button id="copyLink">Copiar</button>
+            <button id="qrLink">Ver código QR</button>
+            <button id="syncBtn">Sincronizar ahora</button>
+          </div>
+          <div id="myQR" class="qr" hidden></div>
+          <p id="syncStatus" class="muted small"></p>
+        </div>
+        <details class="card">
+          <summary class="card-title">Archivo de copia</summary>
+          <p class="small">Tu progreso ya está sincronizado. Un archivo es una copia de reserva, o una manera de pasar el progreso a otro nombre.</p>
+          <div class="row">
+            <button id="exportBtn">Hacer copia ahora</button>
+          </div>
+          <div id="backupHelp" class="small" hidden>
+            <p><b>Se guardó <span id="backupFile"></span></b> en tus Descargas.</p>
+          </div>
+        </details>
+      </div>
+      <div class="pane" data-pane="help" role="tabpanel" hidden>
+        <div class="card">
+          <h2 class="card-title">Cómo usar esta app</h2>
+          <p class="small">Cada día toca <b>Empezar</b> en Palabras (unos 15 minutos). Después de cada unidad, haz su lección de <b>Conversar</b>. Desde la segunda semana agrega cinco minutos de <b>Kana</b>. Usa <b>Escuchar</b> cuando tengas minutos libres. La tarjeta <b>Hoy</b> en Palabras siempre dice qué sigue.</p>
+          <button id="openGuide2" type="button">Ver la guía corta</button>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Mazo de Anki</h2>
+          <p class="small">¿Quieres repasar más entre lecciones? Todas las frases, líneas de conversación, frases nuevas, familias de palabras y sonidos de este curso también son un mazo de <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener">Anki</a>, con un submazo para cada unidad y las mismas grabaciones. Cada frase tiene dos tarjetas: de español a japonés y de japonés a español. Si descargas un mazo más nuevo, al importarlo se actualizan tus tarjetas y conservas tu progreso.</p>
+          <p class="small"><a href="https://github.com/THEBEST1278/aprende-japones-estilo-pimsleur/releases/download/anki/Aprende-japones-de-oido.apkg">Descargar el mazo de Anki</a> (unos 27 MB)</p>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Cómo funciona</h2>
+          <p class="small"><b>Palabras</b> son tarjetas de audio con repaso espaciado. Cada frase tiene dos tarjetas: <i>¿Qué significa?</i> entrena el oído, <i>¿Cómo se dice…?</i> entrena la boca. Cada tarjeta vuelve justo antes de que la olvides. Califícala Otra vez, Bien o Fácil; <b>Auto</b> esconde los botones, marca todo bien y sigue. <b>Ya lo sé</b> salta una frase por una semana. <b>Aprender</b> junto a una unidad de la lista la empieza ahora (y el Empezar de cada día sigue con ella); <b>Repetir</b> vuelve a pasar una unidad terminada como práctica, sin cambiar cuándo vuelven sus palabras.</p>
+          <p class="small"><b>Kana</b> enseña hiragana y katakana, los dos juegos de signos para los sonidos. <b>Kana › Tono</b> muestra cómo sube y baja la voz en una palabra, las palabras que solo cambian en eso, y los sonidos que no se dicen como se escriben. <b>Kana › Sonidos</b> son tarjetas rápidas de los kana. <b>Kana › Leer</b> te da frases que ya sabes de oído, escritas en japonés, para leerlas en voz alta.</p>
+          <p class="small"><b>Escuchar</b> es práctica que la app revisa por ti. <i>Oye el tono</i> entrena el oído para dónde baja la voz. <i>Sonidos difíciles</i> pone una de dos palabras que cambian por un solo pulso: una vocal larga, una <span lang="ja">っ</span> pequeña, una <span lang="ja">ん</span>. <i>Frases nuevas</i> pone una frase que nunca has oído, hecha con palabras que sabes, y te pregunta qué significa.</p>
+          <p class="small"><b>Palabras › Familias</b> junta las palabras que comparten un kanji: <span lang="ja">電</span> eléctrico en <span lang="ja">電車</span> (un tren) y <span lang="ja">電話</span> (un teléfono), <span lang="ja">語</span> un idioma en <span lang="ja">日本語</span> (japonés) y <span lang="ja">スペイン語</span> (español).</p>
+          <p class="small"><b>Canciones</b> enseña una canción frase por frase, de oído. Sus palabras clave también entran en Palabras.</p>
+          <p class="small"><b>Conversar</b> es una lección al estilo Pimsleur para cada unidad, de 20 a 30 minutos, sin botones:</p>
+          <ol class="small">
+            <li><b>La conversación</b> entre Kenji y Yuki, a velocidad normal. Solo escucha.</li>
+            <li><b>Frase por frase, desde el final.</b> Cada frase se explica y se arma desde su último pedazo hacia atrás, para que el ritmo y el tono salgan bien.</li>
+            <li><b>Adelántate.</b> Se te pide decir una frase o su significado antes de oír la respuesta. Usa la pausa.</li>
+            <li><b>Recuerdo espaciado.</b> Las frases vuelven cada vez más espaciadas durante la lección, y unas de la lección anterior vuelven al principio de la siguiente.</li>
+            <li><b>La conversación otra vez</b>, a velocidad normal. Fíjate cuánto más entiendes.</li>
+          </ol>
+          <h3 class="card-title" style="margin-top:12px">Aprender japonés rápido</h3>
+          <ul class="small">
+            <li><b>Aprovecha tu español.</b> Las cinco vocales, la <i>t</i>, la <i>d</i> y la <i>r</i> de <i>cara</i> ya las tienes: casi todo se dice como lo leerías. Solo la <i>h</i> es una jota suave, y la <i>j</i> es como la y fuerte de <i>yo</i>.</li>
+            <li><b>Haz todos los pulsos iguales de largos.</b> <i>Obasan</i> es una tía, <i>obāsan</i> una abuela; <i>kite</i> es ven, <i>kitte</i> corta. Una vocal larga o una <span lang="ja">っ</span> pequeña es un pulso entero: alárgala, o detente en ella.</li>
+            <li><b>Copia el tono, no pongas acento.</b> No hagas ninguna sílaba más fuerte. Deja que la voz suba o baje un escalón, y copia dónde baja.</li>
+            <li><b>La u casi no se oye</b> en <i>desu</i> y <i>-masu</i>: di <i>des</i>, <i>mas</i>.</li>
+            <li><b>El verbo va al final.</b> <i>Mizu o nomimasu</i>: agua bebo. Escucha hasta la última palabra.</li>
+            <li><b>Siempre en voz alta.</b> Susurrar o pensar la respuesta no entrena la boca.</li>
+            <li><b>Primero el oído.</b> Entender va primero; por eso la tarjeta del significado viene antes que la de hablar. Haz <i>Oye el tono</i> y <i>Sonidos difíciles</i> unos minutos cada día.</li>
+            <li><b>15 minutos cada día</b> valen más que 2 horas el domingo. Cuida tu racha.</li>
+            <li><b>Úsalo de inmediato.</b> Di las frases de hoy a alguien que hable japonés, a un amigo, o a ti mismo en el espejo.</li>
+          </ul>
+          <h3 class="card-title" style="margin-top:12px">Las voces</h3>
+          <p class="small">Las voces son las voces de computadora en japonés de Microsoft, Keita (aquí Kenji) y Nanami (Yuki). Son claras y naturales, pero no son personas, y a veces ponen el tono de una palabra en el lugar equivocado. Las grabaciones de un hablante nativo las reemplazan frase por frase conforme llegan: activa <b>Poner las grabaciones de un hablante nativo</b> en Ajustes. El narrador habla con la voz en español de tu dispositivo.</p>
+          <p class="muted small">Teclas: <kbd>1</kbd> Otra vez · <kbd>2</kbd> Bien · <kbd>3</kbd> Fácil · <kbd>N</kbd> siguiente · <kbd>K</kbd> ya lo sé · <kbd>A</kbd> auto · <kbd>V</kbd> voz · <kbd>R</kbd> repetir · <kbd>Espacio</kbd> pausa · <kbd>Esc</kbd> terminar</p>
+        </div>
+        <p class="center small muted"><span id="appVersion"></span> · <button id="checkUpdate" class="link">Buscar actualizaciones</button> <span id="updateStatus"></span></p>
+      </div>
+    </section>
+
+    <!-- Sesión (para Palabras y Conversar) -->
+    <section id="session" class="view" hidden>
+      <div class="session-bar">
+        <button id="stop" class="icon" aria-label="Terminar la sesión" title="Terminar la sesión (Esc)">✕</button>
+        <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+        <button id="autoBtn" class="icon wide" title="Auto: marcar todo bien y seguir (A)" aria-pressed="false">Auto</button>
+        <button id="voiceBtn" class="icon wide" title="Cambiar de voz (V)">Voz</button>
+        <button id="pause" class="icon" aria-label="Pausa" title="Pausa (Espacio)">⏸</button>
+      </div>
+      <p id="unit" class="muted small center"></p>
+      <div class="stage">
+        <div id="orb" data-stage="listen" aria-live="polite">
+          <span class="icon" aria-hidden="true"></span>
+          <span id="orbLabel">Escucha</span>
+        </div>
+        <div id="glyph" class="glyph" data-stage="listen" hidden>
+          <span id="glyphText" class="char" lang="ja"></span>
+          <span id="glyphLabel" class="label">Escucha</span>
+        </div>
+        <p id="prompt" class="prompt follow"></p>
+        <div id="lyric" class="lyric follow" hidden>
+          <p id="lyricTh" class="lyric-th" lang="ja"></p>
+          <p id="lyricRom" class="lyric-rom"></p>
+        </div>
+        <p id="peek" class="peek"></p>
+        <p id="readText" class="read-text" lang="ja" hidden></p>
+        <div id="reveal" class="reveal" hidden></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div id="choices" class="choices" hidden></div>
+        <p class="links">
+          <button id="knowLink" class="link">Ya lo sé</button>
+          <button id="replay" class="link">Repetir</button>
+          <button id="nextLink" class="link">Siguiente ▸</button>
+        </p>
+        <p id="count" class="muted small center"></p>
+      </div>
+      <div id="grades" class="bottombar grades" hidden>
+        <button data-grade="again">Otra vez</button>
+        <button data-grade="good" class="primary">Bien</button>
+        <button data-grade="easy">Fácil</button>
+      </div>
+      <details id="sessionWordsBox" class="card">
+        <summary id="sessionWordsTitle">Lista de palabras</summary>
+        <div id="sessionWords"></div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Tarjeta de un kana de la lista, en grande, con sus detalles -->
+  <div id="letterCard" class="sheet follow" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="cardName">
+      <button id="cardClose" class="icon sheet-close" aria-label="Cerrar">✕</button>
+      <div class="card-glyph-wrap"><span id="cardGlyph" class="card-glyph" lang="ja"></span></div>
+      <p id="cardName" class="card-name"></p>
+      <p id="cardDesc" class="muted"></p>
+      <p id="cardExample" class="card-example" hidden></p>
+      <div id="cardTones" class="card-tones" hidden></div>
+      <div class="row">
+        <button id="cardPrev" class="icon" aria-label="Kana anterior">‹</button>
+        <button id="cardPlay" class="primary grow">▶&nbsp; Reproducir</button>
+        <button id="cardNext" class="icon" aria-label="Kana siguiente">›</button>
+      </div>
+    </div>
+  </div>
+
+  <nav id="tabbar" class="tabbar" hidden>
+    <button data-tab="words"><span aria-hidden="true">≡</span>Palabras</button>
+    <button data-tab="talk"><span aria-hidden="true">❝</span>Conversar</button>
+    <button data-tab="ear"><span aria-hidden="true">∿</span>Escuchar</button>
+    <button data-tab="song"><span aria-hidden="true">♪</span>Canciones</button>
+    <button data-tab="letters"><span aria-hidden="true" class="tab-tone">あ</span>Kana</button>
+    <button data-tab="more"><span aria-hidden="true">⋯</span>Más</button>
+  </nav>
+  <div id="guide" class="sheet" hidden>
+    <div class="sheet-card guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+      <button id="guideClose" class="icon sheet-close" aria-label="Cerrar">✕</button>
+      <p class="eyebrow">Cómo usar esta app</p>
+      <h2 id="guideTitle">Quince minutos al día, en voz alta</h2>
+      <ol class="guide-steps">
+        <li><b>Cada día: Palabras.</b> Toca <b>Empezar</b>. Oyes una frase, la dices en voz alta, y calificas cómo te fue. Cada frase vuelve justo antes de que la olvides. Unos 15 minutos.</li>
+        <li><b>Después de cada unidad: Conversar.</b> Cuando aprendes las palabras de una unidad, su lección las pone en una conversación real. De 20 a 30 minutos, sin botones: buena para caminar o manejar.</li>
+        <li><b>Desde la segunda semana: kana.</b> Cinco minutos al día de la pestaña <b>Kana</b>, para leer los sonidos, y de <b>Escuchar › Oye el tono</b> y <b>Sonidos difíciles</b>, para que tu oído agarre las vocales largas, la <span lang="ja">っ</span> pequeña y dónde baja la voz.</li>
+        <li><b>Cuando tengas minutos libres: Escuchar.</b> Práctica rápida que la app revisa por ti.</li>
+      </ol>
+      <p class="small">Es todo lo que necesitas. Familias, Progreso y Ajustes están ahí cuando tengas curiosidad. La tarjeta <b>Hoy</b> en Palabras siempre dice qué hacer.</p>
+      <p class="small muted">Di todo en voz alta, aunque no estés seguro. Equivocarse es como se aprende.</p>
+      <button id="guideDone" class="primary wide-btn">Entendido</button>
+    </div>
+  </div>
+
+  <div id="wordCard" class="word-card" role="dialog" aria-label="Sobre esta palabra" hidden>
+    <button id="wordCardClose" class="icon wc-close" aria-label="Cerrar">✕</button>
+    <div id="wordCardBody"></div>
+  </div>
+  <script src="app/romaji.js?v=1"></script>
+  <script src="app/lang.js?v=1"></script>
+  <script src="app/course.js?v=1"></script>
+  <script src="app/dialogues.js?v=1"></script>
+  <script src="app/songs.js?v=1"></script>
+  <script src="app/letters.js?v=1"></script>
+  <script src="app/audio-manifest.js?v=1"></script>
+  <script src="app/audio-timing.js?v=1"></script>
+  <script src="app/audio-fixed.js?v=1"></script>
+  <script src="app/native-audio.js?v=1"></script>
+  <script src="app/etymology.js?v=1"></script>
+  <script src="app/lexicon.js?v=1"></script>
+  <script src="app/tones.js?v=1"></script>
+  <script src="app/drills.js?v=1"></script>
+  <script src="app/app.js?v=1"></script>
+</body>
+</html>
