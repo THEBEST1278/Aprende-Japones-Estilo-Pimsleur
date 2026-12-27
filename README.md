@@ -64,6 +64,7 @@ app/letters.js          hiragana y katakana, para la pestaña Kana
 app/romaji.js           el romaji, las lecturas y el tono (lo hace tools/make_romaji.py)
 app/tones.js            la página Tono, y los pares de Sonidos difíciles
 app/drills.js           frases nuevas para Escuchar › Frases nuevas
+app/texts.js            short texts to read, with questions (Letters › Read)
 app/etymology.js        los kanji de cada palabra, y las familias
 app/songs.js            las canciones
 app/app.js              el motor (del curso de tailandés), en español

@@ -1,6 +1,6 @@
 # Phrases to record: male voice
 
-For a man: these are the forms a man says. 0 of 990 recorded so far.
+For a man: these are the forms a man says. 0 of 1004 recorded so far.
 
 How to record: a quiet room, phone about a hand's width from your mouth, normal everyday speed. Say each phrase once, the way you would in real life. Leave about half a second of silence before and after.
 
@@ -1180,3 +1180,22 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `a2fbf25469` | ワ | wa | name of ワ (letter) |  |
 | `176987c87c` | ワイン | wain | example for ワ: vino |  |
 | `6ad7ee833a` | ン | n | name of ン (letter) |  |
+
+## Short texts
+
+| File name | Japonés | Romaji | Significado | Recorded |
+|---|---|---|---|---|
+| `44f4dc039b` | 営業中 | eigyōchū | Letreros en la calle: Abierto |  |
+| `0ff51c27c1` | 今日は休みです | kyō wa yasumi desu | Letreros en la calle: Cerrado hoy |  |
+| `dd877ebcea` | 出口 | deguchi | Letreros en la calle: Salida |  |
+| `8c145668ac` | こんにちは！遅れてすみません。 | konnichiwa! okurete sumimasen. | Un amigo que llega tarde: ¡Hola! Perdón, voy tarde. |  |
+| `25a18e2ab6` | 雨がたくさん降っています。 | ame ga takusan futte imasu. | Un amigo que llega tarde: Está lloviendo mucho. |  |
+| `f00775b800` | 今、バスです。 | ima, basu desu. | Un amigo que llega tarde: Estoy en el autobús. |  |
+| `19cd428134` | 十分後にカフェに着きます。 | juppungo ni kafe ni tsukimasu. | Un amigo que llega tarde: Llego al café en diez minutos. |  |
+| `393bd9d432` | とてもおなかがすきました！また後で！ | totemo onaka ga sukimashita! mata ato de! | Un amigo que llega tarde: ¡Tengo mucha hambre! ¡Nos vemos pronto! |  |
+| `d68b909b44` | ある日、花さんは市場に行きました。 | aru hi, hanasan wa shijō ni ikimashita. | La billetera perdida: Un día, Hana fue al mercado. |  |
+| `92efc94a5b` | 突然、「私の財布はどこ？」と言いました。 | totsuzen, "watashi no saifu wa doko?" to iimashita. | La billetera perdida: De repente dijo: «¿Dónde está mi billetera?». |  |
+| `9db029c7c6` | とても心配でした。 | totemo shinpai deshita. | La billetera perdida: Estaba muy preocupada. |  |
+| `85db9d3c3d` | 男の人が「これはあなたの財布ですか？」と言いました。 | otoko no hito ga "kore wa anata no saifu desu ka?" to iimashita. | La billetera perdida: Un hombre dijo: «¿Esta es tu billetera?». |  |
+| `55dbfcc166` | 「はい！ありがとうございます！」と花さんは言いました。 | "hai! arigatō gozaimasu!" to hanasan wa iimashita. | La billetera perdida: «¡Sí! ¡Gracias!», dijo Hana. |  |
+| `53184a0663` | 最後に、花さんはうれしかったです。「神様に感謝します！」 | saigo ni, hanasan wa ureshikatta desu. "kamisama ni kansha shimasu!" | La billetera perdida: Al final estaba feliz. «¡Gracias a Dios!». |  |

@@ -1,6 +1,6 @@
 # Phrases to record: female voice
 
-For a woman: these are the forms a woman says. 0 of 990 recorded so far.
+For a woman: these are the forms a woman says. 0 of 1019 recorded so far.
 
 How to record: a quiet room, phone about a hand's width from your mouth, normal everyday speed. Say each phrase once, the way you would in real life. Leave about half a second of silence before and after.
 
@@ -1180,3 +1180,37 @@ Save each recording with the **file name** shown (for example `1a2b3c4d5e.m4a`; 
 | `a2fbf25469` | ワ | wa | name of ワ (letter) |  |
 | `176987c87c` | ワイン | wain | example for ワ: vino |  |
 | `6ad7ee833a` | ン | n | name of ン (letter) |  |
+
+## Short texts
+
+| File name | Japonés | Romaji | Significado | Recorded |
+|---|---|---|---|---|
+| `44f4dc039b` | 営業中 | eigyōchū | Letreros en la calle: Abierto |  |
+| `0ff51c27c1` | 今日は休みです | kyō wa yasumi desu | Letreros en la calle: Cerrado hoy |  |
+| `dd877ebcea` | 出口 | deguchi | Letreros en la calle: Salida |  |
+| `1a4ff002da` | こんにちは！私の名前はエマです。 | konnichiwa! watashi no namae wa Ema desu. | Emma se presenta: ¡Hola! Me llamo Emma. |  |
+| `cd3728a1df` | 三十歳です。教師です。 | sanjussai desu. kyōshi desu. | Emma se presenta: Tengo treinta años y soy maestra. |  |
+| `08c5e69a92` | 結婚しています。子供が二人います。 | kekkon shite imasu. kodomo ga futari imasu. | Emma se presenta: Estoy casada y tengo dos hijos. |  |
+| `48241d1dcf` | 市場に行ってください。 | shijō ni itte kudasai. | La lista de compras: Por favor, ve al mercado. |  |
+| `a24578b85a` | パンと牛乳と卵をください。 | pan to gyūnyū to tamago o kudasai. | La lista de compras: Necesitamos pan, leche y huevos. |  |
+| `f2fce01911` | それから、トマトを一キロ。 | sorekara, tomato o ichi kiro. | La lista de compras: Y un kilo de tomates. |  |
+| `dd1f6b3a3b` | 魚は買わないでください。高すぎます。 | sakana wa kawanaide kudasai. taka sugimasu. | La lista de compras: No compres pescado: es demasiado caro. |  |
+| `37753d7f53` | ありがとうございます！夜、会いましょう。 | arigatō gozaimasu! yoru, aimashō. | La lista de compras: ¡Gracias! Nos vemos esta noche. |  |
+| `17d75931f5` | こんにちは！今、京都にいます。 | konnichiwa! ima, Kyōto ni imasu. | Un mensaje desde Kioto: ¡Hola! Ahora estoy en Kioto. |  |
+| `9590aa469d` | ここは初めてです。とてもきれいです。 | koko wa hajimete desu. totemo kirei desu. | Un mensaje desde Kioto: Es mi primera vez aquí, y es muy bonito. |  |
+| `7c74b718ac` | 昨日、美術館に行きました。 | kinō, bijutsukan ni ikimashita. | Un mensaje desde Kioto: Ayer fui al museo. |  |
+| `aaf93503ed` | 食べ物はとてもおいしいです。そして、安いです。 | tabemono wa totemo oishii desu. soshite, yasui desu. | Un mensaje desde Kioto: La comida es muy buena y es barata. |  |
+| `1591381e20` | 明日は雨です。だから、ホテルにいます。 | ashita wa ame desu. dakara, hoteru ni imasu. | Un mensaje desde Kioto: Mañana va a llover, así que me quedo en el hotel. |  |
+| `26c2d0c665` | 会いたいです！ | aitai desu! | Un mensaje desde Kioto: ¡Te extraño! |  |
+| `6b0988d177` | こんにちは！今日は元気ですか？ | konnichiwa! kyō wa genki desu ka? | Un mensaje de la abuela: ¡Hola, mi amor! ¿Cómo estás hoy? |  |
+| `01757448fd` | お母さんから聞きました。熱がありますね。 | okāsan kara kikimashita. netsu ga arimasu ne. | Un mensaje de la abuela: Tu mamá dice que tienes fiebre. |  |
+| `153aa2a9da` | お茶を飲んで、たくさん寝てください。 | ocha o nonde, takusan nete kudasai. | Un mensaje de la abuela: Toma té y duerme mucho. |  |
+| `077e97b2a8` | 明日は会社に行かないでください。 | ashita wa kaisha ni ikanaide kudasai. | Un mensaje de la abuela: No vayas al trabajo mañana. |  |
+| `e8066b2112` | 毎日祈っています。 | mainichi inotte imasu. | Un mensaje de la abuela: Estoy orando por ti. |  |
+| `68bc6eafc5` | お大事に。神様の祝福がありますように。 | odaiji ni. kamisama no shukufuku ga arimasu yō ni. | Un mensaje de la abuela: Que te mejores pronto. ¡Dios te bendiga! |  |
+| `d68b909b44` | ある日、花さんは市場に行きました。 | aru hi, hanasan wa shijō ni ikimashita. | La billetera perdida: Un día, Hana fue al mercado. |  |
+| `92efc94a5b` | 突然、「私の財布はどこ？」と言いました。 | totsuzen, "watashi no saifu wa doko?" to iimashita. | La billetera perdida: De repente dijo: «¿Dónde está mi billetera?». |  |
+| `9db029c7c6` | とても心配でした。 | totemo shinpai deshita. | La billetera perdida: Estaba muy preocupada. |  |
+| `85db9d3c3d` | 男の人が「これはあなたの財布ですか？」と言いました。 | otoko no hito ga "kore wa anata no saifu desu ka?" to iimashita. | La billetera perdida: Un hombre dijo: «¿Esta es tu billetera?». |  |
+| `55dbfcc166` | 「はい！ありがとうございます！」と花さんは言いました。 | "hai! arigatō gozaimasu!" to hanasan wa iimashita. | La billetera perdida: «¡Sí! ¡Gracias!», dijo Hana. |  |
+| `53184a0663` | 最後に、花さんはうれしかったです。「神様に感謝します！」 | saigo ni, hanasan wa ureshikatta desu. "kamisama ni kansha shimasu!" | La billetera perdida: Al final estaba feliz. «¡Gracias a Dios!». |  |
