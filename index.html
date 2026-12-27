@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aprende japonés de oído</title>
   <meta name="description" content="Curso de japonés gratis, de oído: escucha, recuerda en voz alta, entrena el oído para el tono y los sonidos largos, aprende hiragana y katakana, y repasa con repetición espaciada.">
-  <link rel="stylesheet" href="app/style.css?v=3">
+  <link rel="stylesheet" href="app/style.css?v=4">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#2f5a3a">
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
@@ -80,6 +80,7 @@
           <button id="startNew">Solo palabras nuevas</button>
         </div>
         <p id="estimate" class="muted small center"></p>
+        <p id="forecast" class="muted small center"></p>
         <div id="today" class="card today">
           <div class="today-head">
             <h2 class="card-title">Hoy</h2>
@@ -177,6 +178,7 @@
           <button id="startLettersNew">Solo kana nuevos</button>
         </div>
         <p id="lettersEstimate" class="muted small center"></p>
+        <p id="lettersForecast" class="muted small center"></p>
         <p class="muted small">El japonés se escribe con tres escrituras mezcladas: <b>hiragana</b> (<span lang="ja">ひらがな</span>) para las terminaciones y palabritas, <b>katakana</b> (<span lang="ja">カタカナ</span>) para las palabras de otros idiomas, y <b>kanji</b> para casi todo lo demás. Cada kana son 46 signos, un pulso cada uno, y escriben cada palabra tal como se dice. Buena noticia: las cinco vocales son las del español. Esta pestaña los enseña en orden: las vocales, luego cada fila (ka ki ku ke ko…), los sonoros (ga, za, da, ba, pa), los combinados (kya, sho…), la <span lang="ja">っ</span> pequeña que hace un silencio, la raya <span lang="ja">ー</span> de las vocales largas, y luego el katakana. Cada uno se ve en grande mientras lo oyes en una palabra clave. Dos tarjetas por kana: <i>¿Cómo se dice?</i> para leer, <i>¿Qué kana hace este sonido?</i> para escribir. Activa <b>Auto</b> para escuchar sin usar las manos. <b>Tono</b> enseña cómo sube y baja la voz en una palabra, y <b>Leer</b> te da frases que ya sabes de oído, escritas en japonés, para leerlas en voz alta.</p>
 
         <h2 class="card-title section-title">Todos los kana</h2>
@@ -269,6 +271,24 @@
         <p class="small">Frases que nunca has oído, hechas con palabras que ya sabes. Escucha y elige qué significan. No están en las lecciones, así que tienes que entenderlas, no recordarlas.</p>
         <p id="sentenceStats" class="muted small"></p>
         <button id="startSentences" class="primary wide-btn">▶&nbsp; Empezar · 10 frases</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Arma la frase</h2>
+        <p class="small">Ves el significado. Dilo en voz alta y luego pon las palabras en orden; sobran dos. Toca una palabra para oírla.</p>
+        <p id="sentenceBuildStats" class="muted small"></p>
+        <button id="startSentenceBuild" class="primary wide-btn">▶&nbsp; Empezar · 8 frases</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Completa la frase</h2>
+        <p class="small">Una frase a la que le falta una palabra, y su significado. Elige la palabra que va ahí.</p>
+        <p id="clozeStats" class="muted small"></p>
+        <button id="startCloze" class="primary wide-btn">▶&nbsp; Empezar · 10 frases</button>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Escribe lo que oyes</h2>
+        <p class="small">Dictado. Suena una frase sin nada en la pantalla. Ármala palabra por palabra; toca el círculo para oírla otra vez cuantas veces quieras.</p>
+        <p id="dictationStats" class="muted small"></p>
+        <button id="startDictation" class="primary wide-btn">▶&nbsp; Empezar · 8 frases</button>
       </div>
     </section>
 
@@ -370,7 +390,7 @@
           <h2 class="card-title">Cómo funciona</h2>
           <p class="small"><b>Palabras</b> son tarjetas de audio con repaso espaciado. Cada frase tiene dos tarjetas: <i>¿Qué significa?</i> entrena el oído, <i>¿Cómo se dice…?</i> entrena la boca. Cada tarjeta vuelve justo antes de que la olvides. Califícala Otra vez, Bien o Fácil; <b>Auto</b> esconde los botones, marca todo bien y sigue. <b>Ya lo sé</b> salta una frase por una semana. <b>Aprender</b> junto a una unidad de la lista la empieza ahora (y el Empezar de cada día sigue con ella); <b>Repetir</b> vuelve a pasar una unidad terminada como práctica, sin cambiar cuándo vuelven sus palabras.</p>
           <p class="small"><b>Kana</b> enseña hiragana y katakana, los dos juegos de signos para los sonidos. <b>Kana › Tono</b> muestra cómo sube y baja la voz en una palabra, las palabras que solo cambian en eso, y los sonidos que no se dicen como se escriben. <b>Kana › Sonidos</b> son tarjetas rápidas de los kana. <b>Kana › Leer</b> te da frases que ya sabes de oído, escritas en japonés, para leerlas en voz alta.</p>
-          <p class="small"><b>Escuchar</b> es práctica que la app revisa por ti. <i>Oye el tono</i> entrena el oído para dónde baja la voz. <i>Sonidos difíciles</i> pone una de dos palabras que cambian por un solo pulso: una vocal larga, una <span lang="ja">っ</span> pequeña, una <span lang="ja">ん</span>. <i>Frases nuevas</i> pone una frase que nunca has oído, hecha con palabras que sabes, y te pregunta qué significa.</p>
+          <p class="small"><b>Escuchar</b> es práctica que la app revisa por ti. <i>Oye el tono</i> entrena el oído para dónde baja la voz. <i>Sonidos difíciles</i> pone una de dos palabras que cambian por un solo pulso: una vocal larga, una <span lang="ja">っ</span> pequeña, una <span lang="ja">ん</span>. <i>Frases nuevas</i> pone una frase que nunca has oído, hecha con palabras que sabes, y te pregunta qué significa. Las mismas frases vuelven en tres ejercicios más: en <i>Arma la frase</i> ves el significado y pones las palabras en orden, en <i>Completa la frase</i> eliges la palabra que falta, y <i>Escribe lo que oyes</i> es un dictado.</p>
           <p class="small"><b>Palabras › Familias</b> junta las palabras que comparten un kanji: <span lang="ja">電</span> eléctrico en <span lang="ja">電車</span> (un tren) y <span lang="ja">電話</span> (un teléfono), <span lang="ja">語</span> un idioma en <span lang="ja">日本語</span> (japonés) y <span lang="ja">スペイン語</span> (español).</p>
           <p class="small"><b>Canciones</b> enseña una canción frase por frase, de oído. Sus palabras clave también entran en Palabras.</p>
           <p class="small"><b>Conversar</b> es una lección al estilo Pimsleur para cada unidad, de 20 a 30 minutos, sin botones:</p>
@@ -395,7 +415,7 @@
           </ul>
           <h3 class="card-title" style="margin-top:12px">Las voces</h3>
           <p class="small">Las voces son las voces de computadora en japonés de Microsoft, Keita (aquí Kenji) y Nanami (Yuki). Son claras y naturales, pero no son personas, y a veces ponen el tono de una palabra en el lugar equivocado. Las grabaciones de un hablante nativo las reemplazan frase por frase conforme llegan: activa <b>Poner las grabaciones de un hablante nativo</b> en Ajustes. El narrador habla con la voz en español de tu dispositivo.</p>
-          <p class="muted small">Teclas: <kbd>1</kbd> Otra vez · <kbd>2</kbd> Bien · <kbd>3</kbd> Fácil · <kbd>N</kbd> siguiente · <kbd>K</kbd> ya lo sé · <kbd>A</kbd> auto · <kbd>V</kbd> voz · <kbd>R</kbd> repetir · <kbd>Espacio</kbd> pausa · <kbd>Esc</kbd> terminar</p>
+          <p class="muted small">Teclas: <kbd>1</kbd> Otra vez · <kbd>2</kbd> Bien · <kbd>3</kbd> Fácil · <kbd>N</kbd> siguiente · <kbd>K</kbd> ya lo sé · <kbd>A</kbd> auto · <kbd>V</kbd> voz · <kbd>R</kbd> repetir · <kbd>⇧R</kbd> despacio · <kbd>Espacio</kbd> pausa · <kbd>Esc</kbd> terminar</p>
         </div>
         <p class="center small muted"><span id="appVersion"></span> · <button id="checkUpdate" class="link">Buscar actualizaciones</button> <span id="updateStatus"></span></p>
       </div>
@@ -433,7 +453,9 @@
         <p class="links">
           <button id="knowLink" class="link">Ya lo sé</button>
           <button id="replay" class="link">Repetir</button>
+          <button id="replaySlow" class="link" aria-label="Repetir despacio">🐢 Lento</button>
           <button id="nextLink" class="link">Siguiente ▸</button>
+          <button id="pauseLink" class="link phone-only">⏸ Pausa</button>
         </p>
         <p id="count" class="muted small center"></p>
       </div>
@@ -495,20 +517,20 @@
     <button id="wordCardClose" class="icon wc-close" aria-label="Cerrar">✕</button>
     <div id="wordCardBody"></div>
   </div>
-  <script src="app/romaji.js?v=3"></script>
-  <script src="app/lang.js?v=3"></script>
-  <script src="app/course.js?v=3"></script>
-  <script src="app/dialogues.js?v=3"></script>
-  <script src="app/songs.js?v=3"></script>
-  <script src="app/letters.js?v=3"></script>
-  <script src="app/audio-manifest.js?v=3"></script>
-  <script src="app/audio-timing.js?v=3"></script>
-  <script src="app/audio-fixed.js?v=3"></script>
-  <script src="app/native-audio.js?v=3"></script>
-  <script src="app/etymology.js?v=3"></script>
-  <script src="app/lexicon.js?v=3"></script>
-  <script src="app/tones.js?v=3"></script>
-  <script src="app/drills.js?v=3"></script>
-  <script src="app/app.js?v=3"></script>
+  <script src="app/romaji.js?v=4"></script>
+  <script src="app/lang.js?v=4"></script>
+  <script src="app/course.js?v=4"></script>
+  <script src="app/dialogues.js?v=4"></script>
+  <script src="app/songs.js?v=4"></script>
+  <script src="app/letters.js?v=4"></script>
+  <script src="app/audio-manifest.js?v=4"></script>
+  <script src="app/audio-timing.js?v=4"></script>
+  <script src="app/audio-fixed.js?v=4"></script>
+  <script src="app/native-audio.js?v=4"></script>
+  <script src="app/etymology.js?v=4"></script>
+  <script src="app/lexicon.js?v=4"></script>
+  <script src="app/tones.js?v=4"></script>
+  <script src="app/drills.js?v=4"></script>
+  <script src="app/app.js?v=4"></script>
 </body>
 </html>
